@@ -1,0 +1,21 @@
+<h1 class="mt-4">New game</h1>
+<div class="d-flex">
+  <% @letters.each do |letter| %>
+    <div class="shadow-sm p-3 mb-5 rounded m-2 bg-warning-subtle border d-flex align-items-center justify-content-center" style="width: 5em; height: 5em;">
+      <h3 class="p-0"><%= letter %></h3>
+    </div>
+  <% end %>
+</div>
+<div class="my-2">
+  <p>What's the longest word you can find?</p>
+  <form action="/score" method="post" data-turbo="false">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :letters, @letters %>
+    <%= hidden_field_tag :score, @score %>
+    <div class="input-group mb-3">
+      <input name="word" type="text" class="form-control" placeholder="your word" aria-label="your word" aria-describedby="button-addon2">
+      <button class="btn btn-primary" type="submit" id="button-addon2">Play</button>
+    </div>
+  </form>
+</div>
+<h3>Your score is: <%= @score %></h3>
